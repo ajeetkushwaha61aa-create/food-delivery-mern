@@ -3,7 +3,7 @@
     {
       "source": "/api/:path*",
       
-      "destination": "https://foodio-backend-mobile-fix.onrender.com/api/:path"
+      "destination": "https://foodio-backend-mobile-fix.onrender.com/api/:path*"
     }
   ]
 }
