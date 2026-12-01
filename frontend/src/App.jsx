@@ -25,8 +25,8 @@ import { useEffect } from 'react'
 import { io } from 'socket.io-client'
 import { setSocket } from './redux/userSlice'
 
-//export const serverUrl="http://localhost:8000";
-export const serverUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+export const serverUrl="";
+export const socketUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
 function App() {
     const {userData}=useSelector(state=>state.user)
     const dispatch=useDispatch()
@@ -39,7 +39,7 @@ useUpdateLocation()
   useGetMyOrders()
 
   useEffect(()=>{
-const socketInstance=io(serverUrl,{withCredentials:true})
+const socketInstance=io(socketUrl,{withCredentials:true})
 dispatch(setSocket(socketInstance))
 socketInstance.on('connect',()=>{
 if(userData){

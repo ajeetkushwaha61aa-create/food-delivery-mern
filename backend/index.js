@@ -1,6 +1,6 @@
 import express from "express"
-import dotenv from "dotenv"
-dotenv.config()
+import "dotenv/config"
+//dotenv.config()
 import connectDb from "./config/db.js"
 import cookieParser from "cookie-parser"
 import authRouter from "./routes/auth.routes.js"
@@ -17,28 +17,36 @@ import { socketHandler } from "./socket.js"
 const app=express()
 const server=http.createServer(app)
 
- const allowedOrigins = [
-  "http://localhost:5173",
-  "https://food-delivery-mern-ochre.vercel.app"
-];
+const allowedOrigins = (origin, callback) => {
+  if (
+    !origin ||
+    origin === "http://localhost:5173" ||
+    origin === "https://food-delivery-mern-ochre.vercel.app" ||
+    /^https:\/\/food-delivery-mern-.*\.vercel\.app$/.test(origin)
+  ) {
+    callback(null, true);
+  } else {
+    callback(new Error("Not allowed by CORS"));
+  }
+};
+
+const corsOptions = {
+  origin: allowedOrigins,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+};
  
 const io=new Server(server,{
-   cors:{
-    origin: allowedOrigins,
-    credentials:true,
-    methods:['POST','GET']
+   cors:corsOptions
 }
-})
+)
 
 app.set("io",io)
 
 
 
 const port=process.env.PORT || 5000
-app.use(cors({
-    origin:allowedOrigins,
-    credentials:true
-}))
+app.use(cors(corsOptions))
 app.use(express.json())
 app.use(cookieParser())
 app.use("/api/auth",authRouter)
